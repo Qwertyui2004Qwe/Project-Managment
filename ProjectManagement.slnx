@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="E:/Development/C#/Base/Practice/Portfolio/ProjectManagment/src/ProjectManagement.Application/ProjectManagement.Application.csproj" Id="2c04295a-cb65-43b4-9e80-cf019e8983bd" />
+  <Project Path="E:/Development/C#/Base/Practice/Portfolio/ProjectManagment/src/ProjectManagement.Domain/ProjectManagement.Domain.csproj" Id="8f646abe-0ac6-406b-9b94-d4def56ced1d" />
+  <Project Path="E:/Development/C#/Base/Practice/Portfolio/ProjectManagment/src/ProjectManagement.Infrastructure/ProjectManagement.Infrastructure.csproj" Id="155955e6-439c-40d0-b4ff-956975f5ed7b" />
+  <Project Path="src/ProjectManagement.Api/ProjectManagement.Api.csproj" Id="b7bff983-4cfb-40d1-a312-afaff2a507fe" />
+</Solution>
