@@ -1,6 +1,24 @@
-@ProjectManagement.Api_HostAddress = http://localhost:5084
+@baseUrl = https://localhost:7194
 
-GET {{ProjectManagement.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+###
+
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "id": 2,
+  "projectId": 10,
+  "title": "Create API"
+}
+
+###
+
+GET {{baseUrl}}/tasks/2
+
+###
+
+GET {{baseUrl}}/tasks/999
+
+###
 
 ###

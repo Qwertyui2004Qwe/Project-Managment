@@ -1,8 +1,16 @@
+using ProjectManagement.Api.Contracts;
+using ProjectManagement.Application.Abstractions;
+using ProjectManagement.Application.Services;
+using ProjectManagement.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddSingleton<ITaskRepository, InMemoryTaskRepository>();
+builder.Services.AddScoped<TaskService>();
 
 var app = builder.Build();
 
@@ -14,28 +22,25 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
+app.MapPost("/tasks", async (CreateTaskRequest request, TaskService taskService) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    var task = await taskService.CreateTaskAsync(request.Id, request.ProjectId, request.Title);
 
-app.MapGet("/weatherforecast", () =>
+    return Results.Ok(task);
+}
+);
+
+app.MapGet("/tasks/{id:int}", async (int id, ITaskRepository repository) =>
 {
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    var task = await repository.GetByIdAsync(id);
+
+    if (task == null)
+    {
+        return Results.NotFound();
+    }
+
+    return Results.Ok(task);
+}
+);
 
 app.Run();
-
-internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
