@@ -1,24 +1,37 @@
 @baseUrl = https://localhost:7194
 
-###
+### Test 1: Create task
 
 POST {{baseUrl}}/tasks
 Content-Type: application/json
 
 {
-  "id": 1,
+  "id": 101,
   "projectId": 10,
-  "title": "Create API"
+  "title": "Learn ASP.NET Core"
 }
+### Test 2: Get existing task
 
-###
+GET {{baseUrl}}/tasks/101
 
-GET {{baseUrl}}/tasks/2
-
-###
+### Test 3: Get nonexistent task
 
 GET {{baseUrl}}/tasks/999
 
-###
+### Test 4: Create duplicate task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+{
+  "id": 101,
+  "projectId": 10,
+  "title": "Another task"
+}
 
-###
+### Test 5: Create task with invalid title
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+{
+  "id": 102,
+  "projectId": 10,
+  "title": ""
+}
