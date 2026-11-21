@@ -14,6 +14,11 @@ public class TaskService
 
     public async Task<ProjectTask> CreateTaskAsync(int id, int projectId, string title)
     {
+        if(await _taskRepository.GetByIdAsync(id) != null)
+        {
+            throw new InvalidOperationException("Task with this ID already exists");
+        }
+
         ProjectTask task = new ProjectTask(id, projectId, title);
 
         await _taskRepository.AddAsync(task);

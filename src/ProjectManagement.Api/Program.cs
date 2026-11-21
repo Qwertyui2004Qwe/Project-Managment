@@ -24,9 +24,19 @@ app.UseHttpsRedirection();
 
 app.MapPost("/tasks", async (CreateTaskRequest request, TaskService taskService) =>
 {
-    var task = await taskService.CreateTaskAsync(request.Id, request.ProjectId, request.Title);
-
-    return Results.Ok(task);
+    try
+    {
+        var createdTask = await taskService.CreateTaskAsync(request.Id, request.ProjectId, request.Title);
+        return Results.Created($"/tasks/{createdTask.Id}", createdTask);
+    }
+    catch (InvalidOperationException)
+    {
+        return Results.Conflict("Task with this ID already exists.");
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.BadRequest(ex.Message);
+    }
 }
 );
 
