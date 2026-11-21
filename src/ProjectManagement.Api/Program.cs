@@ -40,9 +40,9 @@ app.MapPost("/tasks", async (CreateTaskRequest request, TaskService taskService)
 }
 );
 
-app.MapGet("/tasks/{id:int}", async (int id, ITaskRepository repository) =>
+app.MapGet("/tasks/{id:int}", async (int id, TaskService taskService) =>
 {
-    var task = await repository.GetByIdAsync(id);
+    var task = await taskService.GetByIdAsync(id);
 
     if (task == null)
     {

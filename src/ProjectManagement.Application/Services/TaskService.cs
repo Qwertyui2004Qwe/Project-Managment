@@ -25,4 +25,9 @@ public class TaskService
 
         return task;
     }
+
+    public Task<ProjectTask?> GetByIdAsync(int id)
+    {
+        return _taskRepository.GetByIdAsync(id);
+    }
 } 
