@@ -1,15 +1,24 @@
+using Microsoft.EntityFrameworkCore;
 using ProjectManagement.Api.Contracts;
 using ProjectManagement.Application.Abstractions;
 using ProjectManagement.Application.Services;
+using ProjectManagement.Infrastructure.Persistence;
 using ProjectManagement.Infrastructure.Repositories;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+
+string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Database connection string is missing");
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-
-builder.Services.AddSingleton<ITaskRepository, InMemoryTaskRepository>();
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseNpgsql(connectionString);
+});
+builder.Services.AddScoped<ITaskRepository, EfTaskRepository>();
 builder.Services.AddScoped<TaskService>();
 
 var app = builder.Build();
@@ -36,6 +45,11 @@ app.MapPost("/tasks", async (CreateTaskRequest request, TaskService taskService)
     catch (ArgumentException ex)
     {
         return Results.BadRequest(ex.Message);
+    }
+    catch(DbUpdateException ex) 
+    when(ex.InnerException is PostgresException pgEx && pgEx.SqlState == PostgresErrorCodes.ForeignKeyViolation)
+    {
+        return Results.BadRequest("The specified project does not exist.");
     }
 }
 );

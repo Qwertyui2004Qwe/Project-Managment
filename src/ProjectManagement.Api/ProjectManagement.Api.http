@@ -1,37 +1,24 @@
 @baseUrl = https://localhost:7194
 
-### Test 1: Create task
-
+### Test: Create task in PostgreSQL
 POST {{baseUrl}}/tasks
 Content-Type: application/json
 
 {
-  "id": 101,
-  "projectId": 10,
-  "title": "Learn ASP.NET Core"
-}
-### Test 2: Get existing task
-
-GET {{baseUrl}}/tasks/101
-
-### Test 3: Get nonexistent task
-
-GET {{baseUrl}}/tasks/999
-
-### Test 4: Create duplicate task
-POST {{baseUrl}}/tasks
-Content-Type: application/json
-{
-  "id": 101,
-  "projectId": 10,
-  "title": "Another task"
+  "id": 201,
+  "projectId": 1,
+  "title": "First PostgreSQL task"
 }
 
-### Test 5: Create task with invalid title
+### Test: Read persisted task
+GET {{baseUrl}}/tasks/201
+
+### Test: Task with nonexistent project
 POST {{baseUrl}}/tasks
 Content-Type: application/json
+
 {
-  "id": 102,
-  "projectId": 10,
-  "title": ""
+  "id": 202,
+  "projectId": 999,
+  "title": "Invalid project task"
 }
